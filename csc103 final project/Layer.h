@@ -5,13 +5,13 @@
 #include <vector>
 #include <array>
 
-template <std::size_t N>
 class Layer {
 	public:
 		Layer(std::vector<Node> nodes);
+		std::vector<double> CalculateOutput(std::vector<double> values);
 	private:
-		std::vector<Node> nodes;
-		double[] CalculateOutput(const std::array<int, N>& arr);
+		std::vector<Node> nodes;	
+		std::vector<double> valuesIn;
 };
 
 #endif

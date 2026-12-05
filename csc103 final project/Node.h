@@ -4,7 +4,7 @@
 #include <vector>
 
 struct Node {
-	std::vector<double> weightOut;
+	std::vector<double> weightsIn;
 	double bias;
 	double (*activation)(double);
 };
