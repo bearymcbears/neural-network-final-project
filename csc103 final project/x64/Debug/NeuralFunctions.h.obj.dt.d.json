@@ -1,11 +1,11 @@
 {
     "Version": "1.2",
     "Data": {
-        "Source": "c:\\users\\lev\\source\\repos\\neural-network-final-project2\\csc103 final project\\neuralfunctions.h",
+        "Source": "c:\\users\\wills\\source\\repos\\csc103 final project\\csc103 final project\\neuralfunctions.h",
         "ProvidedModule": "",
         "Includes": [
-            "c:\\users\\lev\\source\\repos\\neural-network-final-project2\\csc103 final project\\layer.h",
-            "c:\\users\\lev\\source\\repos\\neural-network-final-project2\\csc103 final project\\node.h",
+            "c:\\users\\wills\\source\\repos\\csc103 final project\\csc103 final project\\layer.h",
+            "c:\\users\\wills\\source\\repos\\csc103 final project\\csc103 final project\\node.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\vector",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\yvals_core.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\vcruntime.h",

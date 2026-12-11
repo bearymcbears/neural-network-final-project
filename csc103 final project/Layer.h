@@ -9,7 +9,7 @@ class Layer {
 	public:
 		Layer(std::vector<Node> nodes); 
 		// takes values, applies weights, add bias, and activate. gives output this layer
-		std::vector<double> CalculateOutput(std::vector<double> values); 
+		std::vector<double> calculateOutput(const std::vector<double>& values); 
 	private:
 		std::vector<Node> nodes;	
 };

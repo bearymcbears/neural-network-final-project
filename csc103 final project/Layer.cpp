@@ -5,7 +5,7 @@
 
 Layer::Layer(std::vector<Node> nodes) : nodes(nodes) {}
 
-std::vector<double> Layer::CalculateOutput(std::vector<double> values) {
+std::vector<double> Layer::calculateOutput(const std::vector<double>& values) {
 	std::vector<double> outputValues;
 
 	for (int i = 0; i < nodes.size(); i++) {

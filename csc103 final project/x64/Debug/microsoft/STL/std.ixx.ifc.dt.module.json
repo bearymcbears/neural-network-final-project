@@ -3,7 +3,7 @@
     "revision": 0,
     "rules": [
         {
-            "primary-output": "x64\\Debug\\microsoft\\STL\\std.ixx.ifc.dt.obj",
+            "primary-output": "x64\\Debug\\microsoft\\STL\\std.obj",
             "outputs": [
                 "x64\\Debug\\microsoft\\STL\\std.ixx.ifc.dt.module.json",
                 "x64\\Debug\\microsoft\\STL\\std.ixx.ifc.dt.d.json",
