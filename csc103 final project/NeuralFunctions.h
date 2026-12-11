@@ -1,9 +1,9 @@
-#ifndef LOSS_H
-#define LOSS_H
+#ifndef NEURALFUNCTIONS_H
+#define NEURALFUNCTIONS_H
 #include "Layer.h"
 #include <vector>
 
-namespace Loss {
+namespace Neural {
 	double NodeCost(double outputValue, double expectedValue) {
 		double error = expectedValue - outputValue;
 		return error * error;
