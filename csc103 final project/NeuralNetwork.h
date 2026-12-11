@@ -1,6 +1,5 @@
 #include "Layer.h"
 #include "Node.h"
-#include "NeuralFunctions.h"
 #include <vector>
 
 
@@ -10,24 +9,10 @@ class NeuralNetwork {
 	public:
 		NeuralNetwork(std::vector<Layer> layers);
 
-		std::vector<double> CalculateOuput(std::vector<double>& inputValues) {
-			std::vector<double> values = inputValues;
+		// gets the values of the whole network
+		std::vector<double> calculateOuput(const std::vector<double>& inputValues);
 
-			for (int i = 0; i < layers.size(); i++) {
-				values = layers[i].CalculateOutput(values);
-			}
+		// get the overall loss of network
+		double calculateLoss(const std::vector<double>& inputValues, const std::vector<double>& expectedValues);
 
-			return values;
-		}
-
-		double CalculateLoss(std::vector<double>& inputValues, std::vector<double>& expectedValues) {
-			std::vector<double> values = inputValues;
-			double totalCost = 0;
-
-			for (int i = 0; i < inputValues.size(); i++) {
-				
-			}
-			
-
-		}
 };
