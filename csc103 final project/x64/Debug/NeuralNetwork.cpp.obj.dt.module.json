@@ -3,7 +3,7 @@
     "revision": 0,
     "rules": [
         {
-            "primary-output": "x64\\Debug\\NeuralNetwork.cpp.obj.dt.obj",
+            "primary-output": "x64\\Debug\\NeuralNetwork.obj",
             "outputs": [
                 "x64\\Debug\\NeuralNetwork.cpp.obj.dt.module.json",
                 "x64\\Debug\\NeuralNetwork.cpp.obj.dt.d.json"
