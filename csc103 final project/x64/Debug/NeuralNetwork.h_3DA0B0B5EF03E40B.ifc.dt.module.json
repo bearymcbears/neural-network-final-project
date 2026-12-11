@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\NeuralNetwork.h_3DA0B0B5EF03E40B.ifc.dt.obj",
+            "outputs": [
+                "x64\\Debug\\NeuralNetwork.h_3DA0B0B5EF03E40B.ifc.dt.module.json",
+                "x64\\Debug\\NeuralNetwork.h_3DA0B0B5EF03E40B.ifc.dt.d.json",
+                "x64\\Debug\\NeuralNetwork.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "C:\\Users\\Lev\\source\\repos\\neural-network-final-project2\\csc103 final project\\NeuralNetwork.h",
+                    "source-path": "c:\\users\\lev\\source\\repos\\neural-network-final-project2\\csc103 final project\\neuralnetwork.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}

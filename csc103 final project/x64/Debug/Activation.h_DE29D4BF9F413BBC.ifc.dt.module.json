@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\Activation.h_DE29D4BF9F413BBC.ifc.dt.obj",
+            "outputs": [
+                "x64\\Debug\\Activation.h_DE29D4BF9F413BBC.ifc.dt.module.json",
+                "x64\\Debug\\Activation.h_DE29D4BF9F413BBC.ifc.dt.d.json",
+                "x64\\Debug\\Activation.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "C:\\Users\\Lev\\source\\repos\\neural-network-final-project2\\csc103 final project\\Activation.h",
+                    "source-path": "c:\\users\\lev\\source\\repos\\neural-network-final-project2\\csc103 final project\\activation.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}

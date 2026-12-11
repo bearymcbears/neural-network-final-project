@@ -3,7 +3,7 @@
     "revision": 0,
     "rules": [
         {
-            "primary-output": "x64\\Debug\\NeuralFunctions.obj",
+            "primary-output": "x64\\Debug\\NeuralFunctions.h.obj.dt.obj",
             "outputs": [
                 "x64\\Debug\\NeuralFunctions.h.obj.dt.module.json",
                 "x64\\Debug\\NeuralFunctions.h.obj.dt.d.json"

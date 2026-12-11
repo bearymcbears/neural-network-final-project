@@ -1,11 +1,11 @@
 {
     "Version": "1.2",
     "Data": {
-        "Source": "c:\\users\\wills\\source\\repos\\csc103 final project\\csc103 final project\\layer.cpp",
+        "Source": "c:\\users\\lev\\source\\repos\\neural-network-final-project2\\csc103 final project\\layer.cpp",
         "ProvidedModule": "",
         "Includes": [
-            "c:\\users\\wills\\source\\repos\\csc103 final project\\csc103 final project\\layer.h",
-            "c:\\users\\wills\\source\\repos\\csc103 final project\\csc103 final project\\node.h",
+            "c:\\users\\lev\\source\\repos\\neural-network-final-project2\\csc103 final project\\layer.h",
+            "c:\\users\\lev\\source\\repos\\neural-network-final-project2\\csc103 final project\\node.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\vector",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\yvals_core.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\vcruntime.h",
@@ -95,7 +95,7 @@
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\tuple",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\xpolymorphic_allocator.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\array",
-            "c:\\users\\wills\\source\\repos\\csc103 final project\\csc103 final project\\activation.h",
+            "c:\\users\\lev\\source\\repos\\neural-network-final-project2\\csc103 final project\\activation.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\cmath",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\cassert",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\assert.h"
