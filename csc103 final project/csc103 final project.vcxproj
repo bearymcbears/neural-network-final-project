@@ -141,14 +141,14 @@
   <ItemGroup>
     <ClCompile Include="Activation.h" />
     <ClCompile Include="Layer.cpp" />
-    <ClCompile Include="Loss.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="NeuralNetwork.cpp" />
     <ClCompile Include="NeuralNetwork.h" />
     <ClCompile Include="Node.h" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Layer.h" />
-    <ClInclude Include="Loss.h" />
+    <ClInclude Include="NeuralFunctions.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

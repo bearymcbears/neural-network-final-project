@@ -3,10 +3,11 @@
 
 #include <vector>
 
+// struct used to encapsulate all the data 
 struct Node {
-	std::vector<double> weightsIn;
+	std::vector<double> weightsIn; // strength of connection between this node and all nodes in prev layer
 	double bias;
-	double (*activation)(double);
+	double (*activation)(double); // function pointer to different activation functions
 };
 
 #endif 
