@@ -1,9 +1,10 @@
 #include "NeuralNetwork.h"
 #include "NeuralFunctions.h"
+#include "Activation.h"
+#include <cassert>
 
-
-NeuralNetwork::NeuralNetwork(std::vector<Layer> layers) {
-	this->layers = layers;
+NeuralNetwork::NeuralNetwork(std::vector<Layer> layers):layers(layers) {
+	
 }
 
 std::vector<double> NeuralNetwork::calculateOuput(const std::vector<double>& inputValues) {
@@ -13,8 +14,28 @@ std::vector<double> NeuralNetwork::calculateOuput(const std::vector<double>& inp
 		values = layers[i].calculateOutput(values);
 	}
 
+	//return Neural::softMax(values); dont wanna do the softmax deirvative rn
 	return values;
 }
+
+
+
+std::vector<double> NeuralNetwork::calculateOuput(const std::vector<double>& inputValues, int layerNum) {
+	assert(layerNum >= 1 && layerNum < layers.size() && "jus checkibng that tge specific layer you want exists");
+	
+	std::vector<double> values = inputValues;
+
+	for (int i = 0; i < layerNum; i++) {
+		values = layers[i].calculateOutput(values);
+	}
+
+	return values;
+
+}
+
+
+
+
 
 double NeuralNetwork::calculateLoss(const std::vector<double>& inputValues, const std::vector<double>& expectedValues) {
 	std::vector<double> values = NeuralNetwork::calculateOuput(inputValues);
@@ -23,6 +44,37 @@ double NeuralNetwork::calculateLoss(const std::vector<double>& inputValues, cons
 	for (int i = 0; i < values.size(); i++) {
 		totalCost += Neural::nodeCost(values[i], expectedValues[i]);
 	}
-
 	return totalCost / values.size();
+}
+
+
+void NeuralNetwork::calculateGradients(const std::vector<double>& inputValues, const std::vector<double>& expectedValues) {
+	//this first parts just for the last layer so we can start the gradient descent process
+	Layer curr = layers.at(layers.size() - 1);//last lyer
+	
+
+	std::vector<double> predicted = calculateOuput(inputValues);//wehat dioe we think the valye is
+	std::vector<double> last = calculateOuput(inputValues, layers.size() - 1);//last layers outputs
+
+
+
+
+
+	assert(curr.size() == predicted.size()&& curr.size()==expectedValues.size() && "if the output vector is different sized than the output layer or the expected is different from the output we have problems");
+
+	for (int i = 0;i < curr.getNodes().size();i++) {//iterate over every node
+		Node currNode = curr.getNodes()[i];
+		//JUST TO BE CLEAR THIS IS A TEMP VARIABLE RIGHT NOW WE WILL UPDATE THE ACTUAL NEURAL NETWORK LATER WILSON BE CAREFUL>
+		currNode.biasGradient=2*(predicted[i]-expectedValues[i])*AccFunc::derivativeReLU(predicted[i]);//multioply how the loss is changing,(BTW THIS ONLY WORKS FOR RELU SINCE INSTEAD OF THE WEIGHTED SUM I PUT THE OUTPUT CUZ IT WORKS WITH HOW THE DERIVATIVE IS CALCULATED)
+		//since this is the bias its just added to the activation so just ther derivative of the activation will tell us how the bias is changing it since its linear
+	
+		
+			
+			//knw we calcuakfte the weight gradient fir each one
+		currNode.weightGradient = std::vector < double>(currNode.weightsIn.size());
+		for (int j = 0;j < currNode.weightsIn.size();j++) {
+			currNode.weightGradient[j] = currNode.biasGradient * last[j];//weights are added like biases but mutliplied too so the derivative will be multiplied by the activation.
+		}
+	}
+
 }

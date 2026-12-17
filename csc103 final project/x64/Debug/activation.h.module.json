@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\Activation.h.obj",
+            "outputs": [
+                "C:\\Users\\Lev\\source\\repos\\neural-network-final-project2\\csc103 final project\\x64\\Debug\\vc145.pdb",
+                "x64\\Debug\\",
+                "C:\\Users\\Lev\\source\\repos\\neural-network-final-project2\\csc103 final project\\x64\\Debug\\Activation.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "Activation.h",
+                    "source-path": "c:\\users\\lev\\source\\repos\\neural-network-final-project2\\csc103 final project\\activation.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}

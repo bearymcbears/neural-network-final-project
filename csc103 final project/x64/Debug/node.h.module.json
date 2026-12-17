@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\Node.h.obj",
+            "outputs": [
+                "C:\\Users\\Lev\\source\\repos\\neural-network-final-project2\\csc103 final project\\x64\\Debug\\vc145.pdb",
+                "x64\\Debug\\",
+                "C:\\Users\\Lev\\source\\repos\\neural-network-final-project2\\csc103 final project\\x64\\Debug\\Node.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "Node.h",
+                    "source-path": "c:\\users\\lev\\source\\repos\\neural-network-final-project2\\csc103 final project\\node.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}

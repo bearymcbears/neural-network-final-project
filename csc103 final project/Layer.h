@@ -10,6 +10,8 @@ class Layer {
 		Layer(std::vector<Node> nodes); 
 		// takes values, applies weights, add bias, and activate. gives output this layer
 		std::vector<double> calculateOutput(const std::vector<double>& values); 
+		std::vector<Node> getNodes();
+		
 	private:
 		std::vector<Node> nodes;	
 };
