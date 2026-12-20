@@ -60,7 +60,7 @@ void NeuralNetwork::calculateGradients(const std::vector<double>& inputValues, c
 
 
 
-	assert(curr.size() == predicted.size()&& curr.size()==expectedValues.size() && "if the output vector is different sized than the output layer or the expected is different from the output we have problems");
+	assert(curr.getNodes().size() == predicted.size()&& curr.getNodes().size()==expectedValues.size() && "if the output vector is different sized than the output layer or the expected is different from the output we have problems");
 
 	for (int i = 0;i < curr.getNodes().size();i++) {//iterate over every node
 		Node currNode = curr.getNodes()[i];

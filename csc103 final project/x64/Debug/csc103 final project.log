@@ -1,7 +1,4 @@
 ﻿  Scanning sources for module dependencies...
-  NeuralNetwork.h
-  Compiling...
-  NeuralNetwork.h
   NeuralNetwork.cpp
 C:\Users\Lev\source\repos\neural-network-final-project2\csc103 final project\NeuralFunctions.h(19,13): warning C4244: 'initializing': conversion from 'const _Ty' to 'int', possible loss of data
 C:\Users\Lev\source\repos\neural-network-final-project2\csc103 final project\NeuralFunctions.h(19,13): warning C4244:         with
@@ -17,4 +14,5 @@ C:\Users\Lev\source\repos\neural-network-final-project2\csc103 final project\Neu
 C:\Users\Lev\source\repos\neural-network-final-project2\csc103 final project\NeuralFunctions.h(21,47): warning C4244:         ]
   (compiling source file 'NeuralNetwork.cpp')
   
-C:\Users\Lev\source\repos\neural-network-final-project2\csc103 final project\NeuralNetwork.cpp(37,38): error C2059: syntax error: ')'
+C:\Users\Lev\source\repos\neural-network-final-project2\csc103 final project\NeuralNetwork.cpp(57,71): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  csc103 final project.vcxproj -> C:\Users\Lev\source\repos\neural-network-final-project2\x64\Debug\csc103 final project.exe
