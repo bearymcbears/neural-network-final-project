@@ -7,7 +7,7 @@
 #include <fstream>
 #include <iostream>
 #include <cstdint>//for std::uitn8 so i can have specific sized integers since the MNIST database is formatted speciifcally
-
+//MNIST source https://github.com/cvdfoundation/mnist
 
 //sorce https://www.geeksforgeeks.org/cpp/how-to-read-from-a-file-in-cpp/ the rest are functions foubnd from gemini
 inline std::vector<Image> loadImage(const std::string& imagePath,const std::string& labelPath){
