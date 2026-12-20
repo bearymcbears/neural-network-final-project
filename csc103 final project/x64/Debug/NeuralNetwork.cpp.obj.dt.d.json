@@ -1,12 +1,12 @@
 {
     "Version": "1.2",
     "Data": {
-        "Source": "c:\\users\\lev\\source\\repos\\neural-network-final-project2\\csc103 final project\\neuralnetwork.cpp",
+        "Source": "c:\\users\\wills\\source\\repos\\neural-network-final-project\\csc103 final project\\neuralnetwork.cpp",
         "ProvidedModule": "",
         "Includes": [
-            "c:\\users\\lev\\source\\repos\\neural-network-final-project2\\csc103 final project\\neuralnetwork.h",
-            "c:\\users\\lev\\source\\repos\\neural-network-final-project2\\csc103 final project\\layer.h",
-            "c:\\users\\lev\\source\\repos\\neural-network-final-project2\\csc103 final project\\node.h",
+            "c:\\users\\wills\\source\\repos\\neural-network-final-project\\csc103 final project\\neuralnetwork.h",
+            "c:\\users\\wills\\source\\repos\\neural-network-final-project\\csc103 final project\\layer.h",
+            "c:\\users\\wills\\source\\repos\\neural-network-final-project\\csc103 final project\\node.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\vector",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\yvals_core.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\vcruntime.h",
@@ -96,17 +96,14 @@
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\tuple",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\xpolymorphic_allocator.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\array",
-            "c:\\users\\lev\\source\\repos\\neural-network-final-project2\\csc103 final project\\neuralfunctions.h",
+            "c:\\users\\wills\\source\\repos\\neural-network-final-project\\csc103 final project\\neuralfunctions.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\cassert",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\assert.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\algorithm",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\__msvc_heap_algorithms.hpp",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\__msvc_int128.hpp",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\__msvc_minmax.hpp",
-            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\cmath",
-            "c:\\users\\lev\\source\\repos\\neural-network-final-project2\\csc103 final project\\activation.h",
-            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\cassert",
-            "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\assert.h"
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\cmath"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []
