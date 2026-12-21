@@ -1,7 +1,7 @@
 #pragma once
 #ifndef FILE_H
 #define FILE_H
-#include"Image.h"
+#include"MnistImage.h"
 #include <string>
 #include <vector>
 #include <fstream>
@@ -10,12 +10,12 @@
 //MNIST source https://github.com/cvdfoundation/mnist
 
 //sorce https://www.geeksforgeeks.org/cpp/how-to-read-from-a-file-in-cpp/ the rest are functions foubnd from gemini
-inline std::vector<Image> loadImage(const std::string& imagePath,const std::string& labelPath){
+inline std::vector<MnistImage> loadImage(const std::string& imagePath,const std::string& labelPath){
 
     std::ifstream imageStream(imagePath, std::ios::binary);//opens in binary mode
     std::ifstream labelStream(labelPath, std::ios::binary);
 
-    std::vector<Image> images;
+    std::vector<MnistImage> images;
 
 
     if (!imageStream.is_open()|| !labelStream.is_open() ) {
@@ -37,7 +37,7 @@ inline std::vector<Image> loadImage(const std::string& imagePath,const std::stri
     uint8_t labelByte = 0;
 
     while(imageStream.read((char*)pixelBuffer.data(),IMAGE_ARRAY_SIZE)&&labelStream.read((char*)&labelByte, 1)){
-        Image current;
+        MnistImage current;
 
         for (uint8_t pixel : pixelBuffer) {
             current.image.push_back(static_cast<double>(pixel) / 255.0);//cast the integer data to a nomrarlzief double for the NN
