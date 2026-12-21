@@ -14,7 +14,7 @@
 
 // builds one layer with count# of nodes and inputs as starting weights
 // lev says to use mersenne twister for the random numbers
-Layer makeLayer(int count, int inputs, std::mt19937& rng) {
+Layer makeLayer(int count, int inputs, std::mt19937& rng, double (*activation)(double)) {
 	std::normal_distribution<double> dist(0.0, std::sqrt(2.0 / inputs));// random starting weights scaled for ReLU so the signal doesnt blow up or die out
 	std::vector<Node> nodes(count);
 
@@ -28,7 +28,7 @@ Layer makeLayer(int count, int inputs, std::mt19937& rng) {
 		node.totalWeightGradient.assign(inputs, 0.0);
 		node.biasGradient = 0.0;
 		node.totalBiasGradient = 0.0;
-		node.activation = AccFunc::ReLU;
+		node.activation = activation;
 	}
 	return Layer(nodes);
 }
@@ -56,7 +56,8 @@ int main(int argc, char* argv[]) {
 	}
 
 	constexpr int INPUTS = 28 * 28;
-	constexpr int HIDDEN = 32;
+	constexpr int HIDDEN = 128;
+	constexpr int HIDDEN2 = 64;
 	constexpr int OUTPUTS = 10;
 	constexpr int BATCH_SIZE = 32;
 	constexpr double LEARNING_RATE = 0.05;
@@ -71,7 +72,7 @@ int main(int argc, char* argv[]) {
 	std::cout << trainSet.size() << " training images, " << testSet.size() << " test images\n";
 
 	std::mt19937 rng(103); 
-	NeuralNetwork network({ makeLayer(HIDDEN, INPUTS, rng), makeLayer(OUTPUTS, HIDDEN, rng) });
+	NeuralNetwork network({ makeLayer(HIDDEN, INPUTS, rng,AccFunc::ReLU),makeLayer(HIDDEN2, HIDDEN, rng,AccFunc::ReLU), makeLayer(OUTPUTS, HIDDEN2, rng,AccFunc::identity) });
 
 	if (std::ifstream("network.txt").is_open()) {
 		if (network.loadNetwork() == 0) {

@@ -18,6 +18,10 @@ namespace AccFunc {//a namespace to keep global clean adna fnuice
     inline double derivativeSigmoid(double x) {// signoiud defivative for backprop
         return (std::exp(-x))/((1+std::exp(-x))*(1+std::exp(-x)));//big ruisk of overflow since exp grows fast
     }
+
+    inline double identity(double x) {
+        return x;
+    }
 }
 
 #endif

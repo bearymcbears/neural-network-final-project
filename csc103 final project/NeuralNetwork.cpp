@@ -65,8 +65,11 @@ void NeuralNetwork::calculateGradients(const std::vector<double>& inputValues, c
 	for (int i = 0; i < curr.getNodes().size();i++) {//iterate over every node
 		Node& currNode = curr.getNodes()[i];
 		//JUST TO BE CLEAR THIS IS A TEMP VARIABLE RIGHT NOW WE WILL UPDATE THE ACTUAL NEURAL NETWORK LATER WILSON BE CAREFUL>
-		currNode.biasGradient = 2 * (predicted[i] - expectedValues[i]) * AccFunc::derivativeReLU(predicted[i]);//multioply how the loss is changing,(BTW THIS ONLY WORKS FOR RELU SINCE INSTEAD OF THE WEIGHTED SUM I PUT THE OUTPUT CUZ IT WORKS WITH HOW THE DERIVATIVE IS CALCULATED)
+		//currNode.biasGradient = 2 * (predicted[i] - expectedValues[i]) * AccFunc::derivativeReLU(predicted[i]);//multioply how the loss is changing,(BTW THIS ONLY WORKS FOR RELU SINCE INSTEAD OF THE WEIGHTED SUM I PUT THE OUTPUT CUZ IT WORKS WITH HOW THE DERIVATIVE IS CALCULATED)
 		//since this is the bias its just added to the activation so just ther derivative of the activation will tell us how the bias is changing it since its linear
+		
+		currNode.biasGradient = 2 * (predicted[i] - expectedValues[i]);//now last layer is using identity so no derivative
+		
 		currNode.totalBiasGradient += currNode.biasGradient;
 
 		//knw we calcuakfte the weight gradient fir each one
