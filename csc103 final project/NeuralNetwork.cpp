@@ -213,7 +213,6 @@ int NeuralNetwork::loadNetwork() {
 			}
 			Node node{};
 			node.bias = value;
-			node.activation = AccFunc::ReLU;
 			loadedNodes.back().push_back(node);
 		}
 		else {
@@ -247,10 +246,24 @@ int NeuralNetwork::loadNetwork() {
 		}
 	}
 
+	// the file has to be the same shape as the network made in main, otherwise an old network.txt would replace it
+	if (loadedNodes.size() != layers.size()) {
+		std::cout << "network.txt has " << loadedNodes.size() << " layers but this network has " << layers.size() << "." << std::endl;
+		return 1;
+	}
+	for (int i = 0; i < loadedNodes.size(); i++) {
+		std::vector<Node>& current = layers[i].getNodes();
+		if (loadedNodes[i].size() != current.size() || loadedNodes[i][0].weightsIn.size() != current[0].weightsIn.size()) {
+			std::cout << "network.txt layer " << i << " is a different size than this network's layer " << i << "." << std::endl;
+			return 1;
+		}
+	}
+
 	std::vector<Layer> loaded;
 	for (int i = 0; i < loadedNodes.size(); i++) {
 		for (int j = 0; j < loadedNodes[i].size(); j++) {
 			Node& node = loadedNodes[i][j];
+			node.activation = layers[i].getNodes()[j].activation; // not saved in the file, so keep the one main gave this layer
 			node.weightGradient.assign(node.weightsIn.size(), 0.0);
 			node.totalWeightGradient.assign(node.weightsIn.size(), 0.0);
 			node.biasGradient = 0.0;

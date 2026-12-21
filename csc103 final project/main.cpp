@@ -78,6 +78,9 @@ int main(int argc, char* argv[]) {
 		if (network.loadNetwork() == 0) {
 			std::cout << "Loaded network from network.txt\n";
 		}
+		else {
+			std::cout << "Starting with a new network, network.txt gets overwritten after the first epoch\n";
+		}
 	}
 
 	std::cout << "Test accuracy before training: " << accuracy(network, testSet) * 100 << "%\n";
