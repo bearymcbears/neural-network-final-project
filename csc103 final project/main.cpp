@@ -60,7 +60,7 @@ int main(int argc, char* argv[]) {
 	constexpr int HIDDEN2 = 64;
 	constexpr int OUTPUTS = 10;
 	constexpr int BATCH_SIZE = 32;
-	constexpr double LEARNING_RATE = 0.05;
+	constexpr double LEARNING_RATE = 0.001;
 
 	std::cout << "Loading MNIST from " << dir << "\n";
 	std::vector<Image> trainSet = loadImage(dir + "TrainingData/train-images.idx3-ubyte", dir + "TrainingData/train-labels.idx1-ubyte");
