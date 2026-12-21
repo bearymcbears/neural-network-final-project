@@ -6,7 +6,7 @@
 Layer::Layer(std::vector<Node> nodes) : nodes(nodes) {}
 
 
-std::vector<Node> Layer::getNodes() {
+std::vector<Node>& Layer::getNodes() {
 	return nodes;
 }
 std::vector<double> Layer::calculateOutput(const std::vector<double>& values) {

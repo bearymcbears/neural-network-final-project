@@ -8,12 +8,12 @@
 
 
 namespace Neural {
-	double nodeCost(double outputValue, double expectedValue) {
+	inline double nodeCost(double outputValue, double expectedValue) {
 		double error = expectedValue - outputValue;
 		return error * error;
 	};
 
-	std::vector<double> softMax(const std::vector<double>& inputs) {//used to turn the outputs to percents its more complicated than lets say dividing by the sum or another way to normalize since it handles negatives cleaner adn makes the largest nunvr amplfied
+	inline std::vector<double> softMax(const std::vector<double>& inputs) {//used to turn the outputs to percents its more complicated than lets say dividing by the sum or another way to normalize since it handles negatives cleaner adn makes the largest nunvr amplfied
 		assert(!inputs.empty() && "makes sure the siuze isnr 0");//makes sure not broken
 		
 		int maxVal=inputs[0];

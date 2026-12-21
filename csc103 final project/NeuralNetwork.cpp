@@ -2,6 +2,10 @@
 #include "NeuralFunctions.h"
 #include "Activation.h"
 #include <cassert>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <string>
 
 NeuralNetwork::NeuralNetwork(std::vector<Layer> layers):layers(layers) {
 	
@@ -21,7 +25,7 @@ std::vector<double> NeuralNetwork::calculateOuput(const std::vector<double>& inp
 
 
 std::vector<double> NeuralNetwork::calculateOuput(const std::vector<double>& inputValues, int layerNum) {
-	assert(layerNum >= 1 && layerNum < layers.size() && "jus checkibng that tge specific layer you want exists");
+	assert(layerNum >= 0 && layerNum < layers.size() && "jus checkibng that tge specific layer you want exists");//0 just gives back the input, the first layer uses that in backprop
 	
 	std::vector<double> values = inputValues;
 
@@ -132,4 +136,126 @@ void NeuralNetwork::train(const std::vector<std::vector<double>>* trainingData, 
 			node->bias -= ((node->totalBiasGradient / trainingData->size()) * learningRate);
 		}
 	}
+}
+
+int NeuralNetwork::saveNetwork() {
+	std::ofstream outFS;
+
+	outFS.open("network.txt");
+	if (!outFS.is_open()) {
+		std::cout << "Could not open network.txt." << std::endl;
+		return 1;
+	}
+
+	outFS << std::setprecision(17);
+
+	outFS << "layers:" << layers.size() << std::endl;
+	for (int i = 0; i < layers.size(); i++) {
+		outFS << "layer" << i << ":" << layers[i].getNodes().size() << "nodes" << std::endl;
+		for (int j = 0; j < layers[i].getNodes().size(); j++) {
+			outFS << "bias" << j << ":" << layers[i].getNodes()[j].bias << std::endl;
+			for (int k = 0; k < layers[i].getNodes()[j].weightsIn.size(); k++) {
+				outFS << k << ":" << layers[i].getNodes()[j].weightsIn[k] << std::endl;
+			}
+		}
+	}
+
+	outFS.close();
+
+	return 0;
+}
+
+int NeuralNetwork::loadNetwork() {
+	std::ifstream inFS;
+
+	inFS.open("network.txt");
+	if (!inFS.is_open()) {
+		std::cout << "Could not open network.txt." << std::endl;
+		return 1;
+	}
+
+	int layerCount = 0;
+	std::vector<int> nodeCounts;
+	std::vector<std::vector<Node>> loadedNodes;
+
+	std::string line;
+	while (std::getline(inFS, line)) {
+		size_t colon = line.find(':');
+		if (colon == std::string::npos) {
+			std::cout << "network.txt has a line without a ':'." << std::endl;
+			return 1;
+		}
+
+		std::string name = line.substr(0, colon);
+		double value;
+		try {
+			value = std::stod(line.substr(colon + 1));
+		}
+		catch (...) {
+			std::cout << "network.txt has a line without a number." << std::endl;
+			return 1;
+		}
+
+		if (name == "layers") {
+			layerCount = static_cast<int>(value);
+		}
+		else if (name.rfind("layer", 0) == 0) {
+			loadedNodes.push_back(std::vector<Node>());
+			nodeCounts.push_back(static_cast<int>(value));
+		}
+		else if (name.rfind("bias", 0) == 0) {
+			if (loadedNodes.empty()) {
+				std::cout << "network.txt has a bias before any layer." << std::endl;
+				return 1;
+			}
+			Node node{};
+			node.bias = value;
+			node.activation = AccFunc::ReLU;
+			loadedNodes.back().push_back(node);
+		}
+		else {
+			if (loadedNodes.empty() || loadedNodes.back().empty()) {
+				std::cout << "network.txt has a weight before any bias." << std::endl;
+				return 1;
+			}
+			loadedNodes.back().back().weightsIn.push_back(value);
+		}
+	}
+
+	inFS.close();
+
+	if (layerCount <= 0 || loadedNodes.size() != layerCount) {
+		std::cout << "network.txt says " << layerCount << " layers but has " << loadedNodes.size() << "." << std::endl;
+		return 1;
+	}
+
+	for (int i = 0; i < loadedNodes.size(); i++) {
+		if (loadedNodes[i].empty() || loadedNodes[i].size() != nodeCounts[i]) {
+			std::cout << "network.txt layer " << i << " says " << nodeCounts[i] << " nodes but has " << loadedNodes[i].size() << "." << std::endl;
+			return 1;
+		}
+
+		size_t weightCount = (i == 0) ? loadedNodes[0][0].weightsIn.size() : loadedNodes[i - 1].size();
+		for (int j = 0; j < loadedNodes[i].size(); j++) {
+			if (weightCount == 0 || loadedNodes[i][j].weightsIn.size() != weightCount) {
+				std::cout << "network.txt layer " << i << " node " << j << " has the wrong number of weights." << std::endl;
+				return 1;
+			}
+		}
+	}
+
+	std::vector<Layer> loaded;
+	for (int i = 0; i < loadedNodes.size(); i++) {
+		for (int j = 0; j < loadedNodes[i].size(); j++) {
+			Node& node = loadedNodes[i][j];
+			node.weightGradient.assign(node.weightsIn.size(), 0.0);
+			node.totalWeightGradient.assign(node.weightsIn.size(), 0.0);
+			node.biasGradient = 0.0;
+			node.totalBiasGradient = 0.0;
+		}
+		loaded.push_back(Layer(loadedNodes[i]));
+	}
+
+	layers = loaded;
+	return 0;
 }
