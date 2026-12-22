@@ -50,16 +50,85 @@ double accuracy(NeuralNetwork& network, const std::vector<MnistImage>& data) {
 	return static_cast<double>(correct) / data.size();
 }
 
+// draws a line on the 28x28 grid with soft gray edges like MNIST digits have, 0 is black and 1 is white
+void drawStroke(std::vector<double>& canvas, Vector2 from, Vector2 to, float radius) {
+	float dx = to.x - from.x;
+	float dy = to.y - from.y;
+	float lengthSquared = dx * dx + dy * dy;
+
+	for (int row = 0; row < 28; row++) {
+		for (int col = 0; col < 28; col++) {
+			float x = col + 0.5f; // middle of the pixel
+			float y = row + 0.5f;
+
+			// closest point on the line, t is how far along it is from 0 to 1
+			float t = 0;
+			if (lengthSquared > 0) {
+				t = std::clamp(((x - from.x) * dx + (y - from.y) * dy) / lengthSquared, 0.0f, 1.0f);
+			}
+			float distance = std::hypot(x - (from.x + t * dx), y - (from.y + t * dy));
+
+			// white inside the brush, fades to black over one pixel at the edge
+			double brightness = std::clamp(radius + 0.5f - distance, 0.0f, 1.0f);
+			double& pixel = canvas[row * 28 + col];
+			pixel = std::max(pixel, brightness); // max so going over a line again doesnt darken it
+		}
+	}
+}
+
+// moves the drawing to the middle of the 28x28 grid, since MNIST digits are centered
+std::vector<double> centerDrawing(const std::vector<double>& drawing) {
+	int top = -1, bottom = -1, left = -1, right = -1; // first and last row/column with something drawn
+
+	for (int i = 0; i < 28; i++) {
+		bool rowEmpty = true;
+		bool colEmpty = true;
+		for (int j = 0; j < 28; j++) {
+			if (drawing[i * 28 + j] > 0) {
+				rowEmpty = false;
+			}
+			if (drawing[j * 28 + i] > 0) {
+				colEmpty = false;
+			}
+		}
+
+		if (!rowEmpty) {
+			if (top == -1) top = i;
+			bottom = i;
+		}
+		if (!colEmpty) {
+			if (left == -1) left = i;
+			right = i;
+		}
+	}
+
+	if (top == -1) {
+		return drawing; // nothing drawn
+	}
+
+	// where the top left corner has to go so the empty space is even on both sides
+	int newTop = (28 - (bottom - top + 1)) / 2;
+	int newLeft = (28 - (right - left + 1)) / 2;
+
+	std::vector<double> centered(drawing.size(), 0.0);
+	for (int row = top; row <= bottom; row++) {
+		for (int col = left; col <= right; col++) {
+			centered[(row - top + newTop) * 28 + (col - left + newLeft)] = drawing[row * 28 + col];
+		}
+	}
+	return centered;
+}
+
 int main(int argc, char* argv[]) {
 	//std::string dir = argc > 1 ? argv[1] : "Resource/";
 	//if (dir.back() != '/' && dir.back() != '\\') {
 	//	dir += '/';
 	//}
 
-	//constexpr int INPUTS = 28 * 28;
-	//constexpr int HIDDEN = 128;
-	//constexpr int HIDDEN2 = 64;
-	//constexpr int OUTPUTS = 10;
+	constexpr int INPUTS = 28 * 28;
+	constexpr int HIDDEN = 128;
+	constexpr int HIDDEN2 = 64;
+	constexpr int OUTPUTS = 10;
 	//constexpr int BATCH_SIZE = 32;
 	//constexpr double LEARNING_RATE = 0.05;
 
@@ -72,8 +141,8 @@ int main(int argc, char* argv[]) {
 	//}
 	//std::cout << trainSet.size() << " training images, " << testSet.size() << " test images\n";
 
-	//std::mt19937 rng(103); 
-	//NeuralNetwork network({ makeLayer(HIDDEN, INPUTS, rng,AccFunc::ReLU),makeLayer(HIDDEN2, HIDDEN, rng,AccFunc::ReLU), makeLayer(OUTPUTS, HIDDEN2, rng,AccFunc::identity) });
+	std::mt19937 rng(103); 
+	NeuralNetwork network({ makeLayer(HIDDEN, INPUTS, rng,AccFunc::ReLU),makeLayer(HIDDEN2, HIDDEN, rng,AccFunc::ReLU), makeLayer(OUTPUTS, HIDDEN2, rng,AccFunc::identity) });
 
 	//if (std::ifstream("network.txt").is_open()) {
 	//	if (network.loadNetwork() == 0) {
@@ -119,18 +188,19 @@ int main(int argc, char* argv[]) {
 	//	network.saveNetwork();
 	//}
 
+	bool networkLoaded = network.loadNetwork() == 0; // uses the weights saved from training
+
 	int screenWidth = 1920;
 	int screenHeight = 1080;
 
 	InitWindow(screenWidth, screenHeight, "number recognizer");
 	int canvasSize = GetScreenHeight();
 	Rectangle canvasArea = { 0, 0, (float)canvasSize, (float)canvasSize };
-	RenderTexture2D canvas = LoadRenderTexture(canvasSize, canvasSize);
-	BeginTextureMode(canvas);
-	ClearBackground(BLACK);
-	EndTextureMode();
+	constexpr int CANVAS_PIXELS = 28; // same size as an MNIST image, gets stretched to canvasArea on screen
+	std::vector<double> canvas(CANVAS_PIXELS * CANVAS_PIXELS, 0.0); // the drawing, same format as loadImage gives
 
-	constexpr float BRUSH_RADIUS = 30.0f; 
+	const float screenToCanvas = (float)CANVAS_PIXELS / canvasSize;
+	constexpr float BRUSH_RADIUS = 1.0f; 
 	Vector2 lastMouse = GetMousePosition();
 	constexpr float BUTTON_MARGIN = 40.0f;
 	constexpr int BUTTON_FONT = 40;
@@ -138,6 +208,8 @@ int main(int argc, char* argv[]) {
 	Rectangle clearButton = { canvasSize + BUTTON_MARGIN, BUTTON_MARGIN, screenWidth - canvasSize - BUTTON_MARGIN * 2, 80 };
 
 	bool drawing = false;
+	std::vector<double> input(CANVAS_PIXELS * CANVAS_PIXELS, 0.0); // the drawing as network input, updated after every stroke
+	int guess = -1; // -1 means nothing is drawn yet
 
 	while (!WindowShouldClose()) {
 		Vector2 mouse = GetMousePosition();
@@ -145,32 +217,59 @@ int main(int argc, char* argv[]) {
 			lastMouse = mouse; 
 			drawing = CheckCollisionPointRec(mouse, canvasArea);
 			if (CheckCollisionPointRec(mouse, clearButton)) {
-				BeginTextureMode(canvas);
-				ClearBackground(BLACK);
-				EndTextureMode();
+				canvas.assign(canvas.size(), 0.0);
+				input = canvas;
+				guess = -1;
 			}
 		}
 		if (drawing && IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
-			BeginTextureMode(canvas);
-			DrawLineEx(lastMouse, mouse, BRUSH_RADIUS * 2, WHITE);
-			DrawCircleV(mouse, BRUSH_RADIUS, WHITE);
-			EndTextureMode();
+			Vector2 from = { lastMouse.x * screenToCanvas, lastMouse.y * screenToCanvas };
+			Vector2 to = { mouse.x * screenToCanvas, mouse.y * screenToCanvas };
+			drawStroke(canvas, from, to, BRUSH_RADIUS);
+		}
+		if (drawing && IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
+			input = centerDrawing(canvas);
+			if (networkLoaded) {
+				guess = argmax(network.calculateOuput(input));
+			}
 		}
 		lastMouse = mouse;
 
 		BeginDrawing();
 		ClearBackground(DARKGRAY); 
-		DrawTextureRec(canvas.texture, Rectangle(0, 0, (float)canvas.texture.width, -(float)canvas.texture.height), Vector2(0,0), WHITE);
+		for (int row = 0; row < CANVAS_PIXELS; row++) {
+			for (int col = 0; col < CANVAS_PIXELS; col++) {
+				// the edges are rounded to whole screen pixels so there are no gaps between squares
+				int x = col * canvasSize / CANVAS_PIXELS;
+				int y = row * canvasSize / CANVAS_PIXELS;
+				int width = (col + 1) * canvasSize / CANVAS_PIXELS - x;
+				int height = (row + 1) * canvasSize / CANVAS_PIXELS - y;
+				unsigned char gray = (unsigned char)(canvas[row * CANVAS_PIXELS + col] * 255);
+				DrawRectangle(x, y, width, height, Color{ gray, gray, gray, 255 });
+			}
+		}
 
 		DrawRectangleRec(clearButton, CheckCollisionPointRec(mouse, clearButton) ? LIGHTGRAY : GRAY);
 		int textX = (int)(clearButton.x + (clearButton.width - MeasureText(clearText, BUTTON_FONT)) / 2);
 		int textY = (int)(clearButton.y + (clearButton.height - BUTTON_FONT) / 2);
 		DrawText(clearText, textX, textY, BUTTON_FONT, BLACK);
-		
+
+		int guessX = (int)clearButton.x;
+		int guessY = (int)(clearButton.y + clearButton.height + BUTTON_MARGIN);
+		if (!networkLoaded) {
+			DrawText("Couldn't load network.txt", guessX, guessY, BUTTON_FONT, RED);
+		}
+		else if (guess == -1) {
+			DrawText("Draw a digit from 0 to 9", guessX, guessY, BUTTON_FONT, WHITE);
+		}
+		else {
+			DrawText("My guess:", guessX, guessY, BUTTON_FONT, WHITE);
+			DrawText(TextFormat("%d", guess), guessX, guessY + BUTTON_FONT * 2, 400, WHITE);
+		}
 
 		EndDrawing();
 	}
-	UnloadRenderTexture(canvas);
+	CloseWindow();
 
 	return 0;
 }
