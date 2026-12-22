@@ -60,7 +60,7 @@ int main(int argc, char* argv[]) {
 	constexpr int HIDDEN2 = 64;
 	constexpr int OUTPUTS = 10;
 	constexpr int BATCH_SIZE = 32;
-	constexpr double LEARNING_RATE = 0.001;
+	constexpr double LEARNING_RATE = 0.0001;
 
 	std::cout << "Loading MNIST from " << dir << "\n";
 	std::vector<Image> trainSet = loadImage(dir + "TrainingData/train-images.idx3-ubyte", dir + "TrainingData/train-labels.idx1-ubyte");
@@ -72,7 +72,7 @@ int main(int argc, char* argv[]) {
 	std::cout << trainSet.size() << " training images, " << testSet.size() << " test images\n";
 
 	std::mt19937 rng(103); 
-	NeuralNetwork network({ makeLayer(HIDDEN, INPUTS, rng,AccFunc::ReLU),makeLayer(HIDDEN2, HIDDEN, rng,AccFunc::ReLU), makeLayer(OUTPUTS, HIDDEN2, rng,AccFunc::identity) });
+	NeuralNetwork network({ makeLayer(HIDDEN, INPUTS, rng,AccFunc::ReLU),makeLayer(HIDDEN2, HIDDEN, rng,AccFunc::ReLU), makeLayer(OUTPUTS, HIDDEN2, rng,AccFunc::identity) });//the every layer is relu but the last one which is a new identity activation since we accidnetly left it as a purely relu function but negative percetns should be allowed pure relu kinda ruins the functions outputs and stops a whole input space also i made it bigger to fit the size i done remember where i saw the 128 64 10 but it worked well before.
 
 	if (std::ifstream("network.txt").is_open()) {
 		if (network.loadNetwork() == 0) {
